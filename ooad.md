@@ -185,7 +185,7 @@ DepositRewardPoints = max( ⌊(Balance / SilverBalanceCostPerPoint)」+ ⌊ (Dep
 - `CalculateWithdrawRewardPoints(decimal amount)` method calculates reward points based on _balance_ and _withdrawal_ amount, using pre-defined calculation constants according to the formula:
 
 ```
-WithdrawRewardPoints = max(⌊(Balance / SilverBalanceCostPerPoint)」 + ⌊(Deposit / SilverDepositCostPerPoint)」, 0)
+WithdrawRewardPoints = max(⌊(Balance / SilverBalanceCostPerPoint)」 + ⌊(Deposit / SilverWithdrawCostPerPoint)」, 0)
 ```
 
 Here:
