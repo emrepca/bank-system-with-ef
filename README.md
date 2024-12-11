@@ -15,3 +15,15 @@ _The task requires .NET 8 SDK installed._
 A detailed description of the first part of the task can be found [here](/ooad.md).
 
 A detailed description of the second part of the task can be found [here](/entity-framework-core.md)
+
+**Note**
+_The solution will not compile until all required types with required members are declared.  For a smoother development experience, we recommend initially declaring all necessary types and creating "stub methods" as follows:_
+
+```csharp
+public returnType MethodName(parameters list)
+{
+    throw new NotImplementedException();
+}
+```
+
+_This approach allows you to build and run your project incrementally while implementing each method._
