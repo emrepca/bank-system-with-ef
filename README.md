@@ -16,7 +16,7 @@ A detailed description of the first part of the task can be found [here](/ooad.m
 
 A detailed description of the second part of the task can be found [here](/entity-framework-core.md)
 
-**Note**
+> **Note**
 _The solution will not compile until all required types with required members are implemented. For a smoother development experience, we recommend initially declaring all necessary types and creating "stub methods" as follows:_
 
 ```csharp
@@ -26,4 +26,4 @@ public returnType MethodName(parameters list)
 }
 ```
 
-_This approach allows you to build and run your project incrementally while implementing each method._
+> _This approach allows you to build and run your project incrementally while implementing each method._
