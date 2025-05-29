@@ -1,3 +1,5 @@
+using BankSystem.Services.Generators;
+
 namespace BankSystem.Services.Models.Accounts
 {
     public class SilverAccount : BankAccount
@@ -9,24 +11,28 @@ namespace BankSystem.Services.Models.Accounts
         public override decimal Overdraft => 2 * this.BonusPoints;
 
         // Constructors
-        public SilverAccount(AccountOwner owner, string currencyCode, Generators.IUniqueNumberGenerator uniqueNumberGenerator)
+        public SilverAccount(AccountOwner owner, string currencyCode, IUniqueNumberGenerator uniqueNumberGenerator)
             : base(owner, currencyCode, uniqueNumberGenerator)
         {
+            // There is no need to call InitializeBalanceAndPoints because this constructor does not receive initialBalance.
         }
 
         public SilverAccount(AccountOwner owner, string currencyCode, Func<string> numberGenerator)
             : base(owner, currencyCode, numberGenerator)
         {
+            // There is no need to call InitializeBalanceAndPoints because this constructor does not receive initialBalance.
         }
 
-        public SilverAccount(AccountOwner owner, string currencyCode, Generators.IUniqueNumberGenerator uniqueNumberGenerator, decimal initialBalance)
+        public SilverAccount(AccountOwner owner, string currencyCode, IUniqueNumberGenerator uniqueNumberGenerator, decimal initialBalance)
             : base(owner, currencyCode, uniqueNumberGenerator, initialBalance)
         {
+            this.InitializeBalanceAndPoints(initialBalance);
         }
 
         public SilverAccount(AccountOwner owner, string currencyCode, Func<string> numberGenerator, decimal initialBalance)
             : base(owner, currencyCode, numberGenerator, initialBalance)
         {
+            this.InitializeBalanceAndPoints(initialBalance);
         }
 
         protected override int CalculateDepositRewardPoints(decimal amount)
