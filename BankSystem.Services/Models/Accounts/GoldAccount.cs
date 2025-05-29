@@ -1,1 +1,45 @@
-namespace BankSystem.Services.Models.Accounts;
+namespace BankSystem.Services.Models.Accounts
+{
+    public class GoldAccount : BankAccount
+    {
+        private const int GoldDepositCostPerPoint = 10;
+        private const int GoldWithdrawCostPerPoint = 5;
+        private const int GoldBalanceCostPerPoint = 5;
+
+        public override decimal Overdraft => 3 * this.BonusPoints;
+
+        // Constructors
+        public GoldAccount(AccountOwner owner, string currencyCode, Generators.IUniqueNumberGenerator uniqueNumberGenerator)
+            : base(owner, currencyCode, uniqueNumberGenerator)
+        {
+        }
+
+        public GoldAccount(AccountOwner owner, string currencyCode, Func<string> numberGenerator)
+            : base(owner, currencyCode, numberGenerator)
+        {
+        }
+
+        public GoldAccount(AccountOwner owner, string currencyCode, Generators.IUniqueNumberGenerator uniqueNumberGenerator, decimal initialBalance)
+            : base(owner, currencyCode, uniqueNumberGenerator, initialBalance)
+        {
+        }
+
+        public GoldAccount(AccountOwner owner, string currencyCode, Func<string> numberGenerator, decimal initialBalance)
+            : base(owner, currencyCode, numberGenerator, initialBalance)
+        {
+        }
+
+        // Methods
+        public override int CalculateDepositRewardPoints(decimal amount)
+        {
+            // DepositRewardPoints = max( 「(Balance / GoldBalanceCostPerPoint)⌉+ 「(Deposit / GoldDepositCostPerPoint)⌉, 0)
+            return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
+        }
+
+        public override int CalculateWithdrawRewardPoints(decimal amount)
+        {
+            // WithdrawRewardPoints = max(「(Balance / GoldBalanceCostPerPoint)⌉ + 「(Deposit / GoldWithdrawCostPerPoint)⌉, 0)
+            return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldWithdrawCostPerPoint), 0);
+        }
+    }
+}
