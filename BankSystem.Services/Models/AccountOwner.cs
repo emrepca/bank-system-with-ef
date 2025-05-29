@@ -57,5 +57,15 @@ namespace BankSystem.Services.Models
         {
             return this._accounts.AsReadOnly();
         }
+
+#pragma warning disable IDE0051 // Remove unused private members
+        private static void VerifyString(string value, string paramName)
+#pragma warning restore IDE0051 // Remove unused private members
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException($"{paramName} cannot be null or empty.", paramName);
+            }
+        }
     }
 }

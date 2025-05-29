@@ -19,8 +19,8 @@ public class AccountCashOperation
     public decimal Amount { get; set; }
 
     [Required]
-    [Column("operationDateTime")]
-    public string operation_date_time { get; set; }
+    [Column("operation_date_time")]
+    public string OperationDateTime { get; set; }
 
     [Column("note")]
     [MaxLength(250)]

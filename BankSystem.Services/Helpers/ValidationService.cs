@@ -12,15 +12,25 @@ namespace BankSystem.Services.Helpers
                 return false;
             }
 
-            try
+            string upperCurrencyCode = currencyCode.ToUpperInvariant();
+
+            foreach (var culture in CultureInfo.GetCultures(CultureTypes.SpecificCultures))
             {
-                var regionInfo = new RegionInfo(currencyCode.ToUpperInvariant());
-                return true;
+                try
+                {
+                    var region = new RegionInfo(culture.Name);
+
+                    if (region.ISOCurrencySymbol.Equals(upperCurrencyCode, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+                catch (ArgumentException)
+                {
+                }
             }
-            catch (ArgumentException)
-            {
-                return false;
-            }
+
+            return false;
         }
 
         public static bool IsEmailValid(this string email)

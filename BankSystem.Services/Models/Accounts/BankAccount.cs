@@ -58,6 +58,8 @@ namespace BankSystem.Services.Models.Accounts
 #pragma warning disable CA2214 // Do not call overridable methods in constructors
                 this.BonusPoints += this.CalculateDepositRewardPoints(initialBalance);
 #pragma warning restore CA2214 // Do not call overridable methods in constructors
+
+                this._operations.Add(new AccountCashOperation(initialBalance, DateTime.Now, "Initial Deposit"));
             }
 
         }
@@ -96,7 +98,7 @@ namespace BankSystem.Services.Models.Accounts
             this._operations.Add(new AccountCashOperation(-amount, date, note));
         }
 
-        public abstract int CalculateDepositRewardPoints(decimal amount);
-        public abstract int CalculateWithdrawRewardPoints(decimal amount);
+        protected abstract int CalculateDepositRewardPoints(decimal amount);
+        protected abstract int CalculateWithdrawRewardPoints(decimal amount);
     }
 }

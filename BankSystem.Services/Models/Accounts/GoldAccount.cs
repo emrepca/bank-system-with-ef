@@ -30,13 +30,14 @@ namespace BankSystem.Services.Models.Accounts
         }
 
         // Methods
-        public override int CalculateDepositRewardPoints(decimal amount)
+        protected override int CalculateDepositRewardPoints(decimal amount)
         {
             // DepositRewardPoints = max( 「(Balance / GoldBalanceCostPerPoint)⌉+ 「(Deposit / GoldDepositCostPerPoint)⌉, 0)
-            return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
+            // return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
+            return (int)Math.Max(Math.Floor(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
         }
 
-        public override int CalculateWithdrawRewardPoints(decimal amount)
+        protected override int CalculateWithdrawRewardPoints(decimal amount)
         {
             // WithdrawRewardPoints = max(「(Balance / GoldBalanceCostPerPoint)⌉ + 「(Deposit / GoldWithdrawCostPerPoint)⌉, 0)
             return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldWithdrawCostPerPoint), 0);

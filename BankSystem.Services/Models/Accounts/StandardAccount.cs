@@ -26,12 +26,12 @@ namespace BankSystem.Services.Models.Accounts
         {
         }
 
-        public override int CalculateDepositRewardPoints(decimal amount)
+        protected override int CalculateDepositRewardPoints(decimal amount)
         {
             return (int)Math.Max(Math.Floor(this.Balance / StandardBalanceCostPerPoint), 0);
         }
 
-        public override int CalculateWithdrawRewardPoints(decimal amount)
+        protected override int CalculateWithdrawRewardPoints(decimal amount)
         {
             return (int)Math.Max(Math.Floor(this.Balance / StandardBalanceCostPerPoint), 0);
         }
