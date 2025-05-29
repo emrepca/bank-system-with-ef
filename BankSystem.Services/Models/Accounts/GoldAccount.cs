@@ -8,7 +8,6 @@ namespace BankSystem.Services.Models.Accounts
 
         public override decimal Overdraft => 3 * this.BonusPoints;
 
-        // Constructors
         public GoldAccount(AccountOwner owner, string currencyCode, Generators.IUniqueNumberGenerator uniqueNumberGenerator)
             : base(owner, currencyCode, uniqueNumberGenerator)
         {
@@ -29,17 +28,13 @@ namespace BankSystem.Services.Models.Accounts
         {
         }
 
-        // Methods
         protected override int CalculateDepositRewardPoints(decimal amount)
         {
-            // DepositRewardPoints = max( 「(Balance / GoldBalanceCostPerPoint)⌉+ 「(Deposit / GoldDepositCostPerPoint)⌉, 0)
-            // return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
             return (int)Math.Max(Math.Floor(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldDepositCostPerPoint), 0);
         }
 
         protected override int CalculateWithdrawRewardPoints(decimal amount)
         {
-            // WithdrawRewardPoints = max(「(Balance / GoldBalanceCostPerPoint)⌉ + 「(Deposit / GoldWithdrawCostPerPoint)⌉, 0)
             return (int)Math.Max(Math.Ceiling(this.Balance / GoldBalanceCostPerPoint) + Math.Ceiling(amount / GoldWithdrawCostPerPoint), 0);
         }
     }

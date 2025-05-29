@@ -12,14 +12,9 @@ namespace BankSystem.Services.Models
 
         public AccountOwner(string firstName, string lastName, string email)
         {
-            if (string.IsNullOrWhiteSpace(firstName))
-            {
-                throw new ArgumentException("First name cannot be null or empty.", nameof(firstName));
-            }
-            if (string.IsNullOrWhiteSpace(lastName))
-            {
-                throw new ArgumentException("Last name cannot be null or empty.", nameof(lastName));
-            }
+            VerifyString(firstName, nameof(firstName));
+            VerifyString(lastName, nameof(lastName));
+
             if (!email.IsEmailValid())
             {
                 throw new ArgumentException("Invalid email format.", nameof(email));
@@ -58,9 +53,7 @@ namespace BankSystem.Services.Models
             return this._accounts.AsReadOnly();
         }
 
-#pragma warning disable IDE0051 // Remove unused private members
         private static void VerifyString(string value, string paramName)
-#pragma warning restore IDE0051 // Remove unused private members
         {
             if (string.IsNullOrWhiteSpace(value))
             {

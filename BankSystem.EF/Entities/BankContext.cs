@@ -15,5 +15,7 @@ public class BankContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Additional configurations can be made with the Fluent API, but since Data Ann Octations are used, not much may be needed here.
+        throw new NotSupportedException("This method is not supported in this context.");
     }
 }

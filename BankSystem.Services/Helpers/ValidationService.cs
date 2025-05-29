@@ -27,6 +27,7 @@ namespace BankSystem.Services.Helpers
                 }
                 catch (ArgumentException)
                 {
+                    System.Diagnostics.Debug.WriteLine($"Warning: Could not create RegionInfo for culture '{culture.Name}'.");
                 }
             }
 
